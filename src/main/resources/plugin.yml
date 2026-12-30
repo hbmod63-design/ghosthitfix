@@ -1,0 +1,21 @@
+name: GhostHitFix
+version: '1.0.0'
+main: me.ghosthitfix.GhostHitFix
+api-version: '1.21'
+description: Absorbs network jitter at the edge of the hit cooldown to reduce ghost hits.
+
+commands:
+  ghosthitfix:
+    description: GhostHitFix information and administration.
+    usage: /<command> [on|off|reload|status|debug]
+    permission: ghosthitfix.use
+
+permissions:
+  ghosthitfix.use:
+    description: View plugin information and benefit from the hit fix when attacking.
+    default: true
+  ghosthitfix.admin:
+    description: Access to all administrative commands.
+    default: op
+    children:
+      ghosthitfix.use: true
