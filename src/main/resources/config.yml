@@ -1,0 +1,65 @@
+# GhostHitFix configuration
+
+# Master switch for the combat fix. Also changed by /ghosthitfix on|off.
+enabled: true
+
+# Print one console line per notable combat decision. Also changed by /ghosthitfix debug.
+# This is noisy on busy servers.
+debug: false
+
+combat-synchronization:
+  # After a player is hit, vanilla ignores further equal-strength hits for a short window
+  # (10 ticks by default). Network jitter can make a correctly timed attack arrive 1-2 ticks
+  # early, so it is silently discarded. When true, such attacks are accepted.
+  # The long-term hit rate can never exceed the vanilla rate.
+  enabled: true
+  # How many ticks early an attack may arrive (1 tick = 50 ms).
+  base-tolerance-ticks: 1
+  # Attackers with at least this ping (milliseconds) receive extra tolerance.
+  high-ping-threshold-ms: 120
+  # Extra ticks granted to high-ping attackers.
+  high-ping-extra-ticks: 1
+  # Hard upper limit for the total tolerance, in ticks. Values above 4 are treated as 4.
+  max-tolerance-ticks: 2
+
+hit-validation:
+  # These checks only decide whether an EARLY hit may be accepted.
+  # They never cancel or change a hit that vanilla would accept anyway.
+
+  # Maximum distance in blocks from the attacker's eyes to the target's hitbox.
+  max-distance: 4.5
+  # Required attack charge, 0.0 to 1.0. Keeps spam clicks from being accepted early.
+  min-attack-cooldown: 0.9
+  # Require the server to see a clear line of sight between the two players.
+  require-line-of-sight: true
+
+logging:
+  # Log when the plugin is enabled, disabled or reloaded by command.
+  log-state-changes: true
+  # Log the number of accepted early hits when the server stops.
+  log-summary-on-disable: true
+
+# Messages use MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+messages:
+  # Added in front of every message.
+  prefix: "<gray>[<aqua>GhostHitFix</aqua>]</gray> "
+  # Shown by /ghosthitfix.
+  info: "<white>Version <version>. Reduces ghost hits caused by network jitter.</white>"
+  # Command list shown to administrators.
+  usage: "<gray>/ghosthitfix on | off | reload | status | debug</gray>"
+  # Shown after turning the fix on.
+  enabled: "<green>Combat fix enabled.</green>"
+  # Shown after turning the fix off.
+  disabled: "<red>Combat fix disabled.</red>"
+  # Shown after a successful reload.
+  reloaded: "<green>Configuration reloaded.</green>"
+  # Shown when config.yml cannot be read or written.
+  config-error: "<red>config.yml could not be read or saved. See the console.</red>"
+  # Shown by /ghosthitfix status.
+  status: "<white>Fix: <state> | Sync: <sync> | Debug: <debug> | Early hits accepted: <count></white>"
+  # Shown after turning debug on.
+  debug-on: "<green>Debug messages enabled (see console).</green>"
+  # Shown after turning debug off.
+  debug-off: "<yellow>Debug messages disabled.</yellow>"
+  # Shown when the sender lacks permission.
+  no-permission: "<red>You do not have permission to do that.</red>"
